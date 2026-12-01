@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Cumbre · Café de altura en Barrio Escalante</title>
+  <meta name="description" content="Cafetería de especialidad en San José. Café de Tarrazú tostado cada semana. Pregúntale a Lía, nuestra barista virtual.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 24 L13 9 L18 17 L21 13 L28 24 Z' fill='%23c8743a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="contenedor nav__fila">
+      <a href="#inicio" class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25 L13 8 L18 16 L21.5 11.5 L29 25 Z"/></svg>
+        Café Cumbre
+      </a>
+      <nav class="nav__enlaces" aria-label="Principal">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#menu">Menú</a>
+        <a href="#visitanos">Visítanos</a>
+      </nav>
+      <button class="boton boton--chico" data-abrir-chat>Chatea con Lía</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="contenedor hero__grid">
+        <div>
+          <p class="etiqueta">Cafetería de especialidad · San José</p>
+          <h1>Café de altura,<br>tostado aquí mismo.</h1>
+          <p class="hero__texto">
+            Granos de Tarrazú cultivados a 1.600 metros, tostados cada semana en nuestra tienda
+            y preparados como te gusten: en espresso, chorreado o en V60.
+          </p>
+          <div class="hero__acciones">
+            <a href="#menu" class="boton">Ver el menú</a>
+            <button class="boton boton--borde" data-abrir-chat>Pregúntale a nuestra barista IA</button>
+          </div>
+        </div>
+
+        <div class="hero__ilustracion" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <circle cx="160" cy="160" r="150" fill="#ead9c4"/>
+            <path d="M40 230 L120 110 L160 170 L190 130 L280 230 Z" fill="#d9bfa1"/>
+            <g class="vapor" fill="none" stroke="#9a6b4a" stroke-width="5" stroke-linecap="round">
+              <path d="M135 95 q-12 -18 0 -36 q12 -18 0 -36"/>
+              <path d="M165 95 q-12 -18 0 -36 q12 -18 0 -36"/>
+              <path d="M195 95 q-12 -18 0 -36 q12 -18 0 -36"/>
+            </g>
+            <path d="M95 115 h150 l-14 110 a24 24 0 0 1 -24 21 h-74 a24 24 0 0 1 -24 -21 Z" fill="#2b1d14"/>
+            <path d="M245 135 h12 a26 26 0 0 1 0 52 h-17" fill="none" stroke="#2b1d14" stroke-width="13"/>
+            <ellipse cx="170" cy="117" rx="75" ry="10" fill="#7a4a2a"/>
+            <path d="M120 165 h100" stroke="#c8743a" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="170" cy="262" rx="105" ry="12" fill="#c9ab8a"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="contenedor">
+        <ul class="datos">
+          <li><strong>1.600 m</strong><span>de altura en Tarrazú</span></li>
+          <li><strong>Cada semana</strong><span>tostamos en casa</span></li>
+          <li><strong>24/7</strong><span>Lía responde tus dudas</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="seccion" id="nosotros">
+      <div class="contenedor">
+        <p class="etiqueta">Nosotros</p>
+        <h2>Del cafetal a tu taza, sin atajos.</h2>
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <span class="tarjeta__num">01</span>
+            <h3>Origen conocido</h3>
+            <p>Compramos directo a fincas familiares de Tarrazú. Sabemos quién cultivó cada saco.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="tarjeta__num">02</span>
+            <h3>Tostado fresco</h3>
+            <p>Tostamos en lotes pequeños cada semana para que el café llegue a tu taza en su punto.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="tarjeta__num">03</span>
+            <h3>A tu manera</h3>
+            <p>Espresso, chorreado tradicional, V60 o Chemex. Y si no sabes cuál elegir, Lía te ayuda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚ -->
+    <section class="seccion seccion--oscura" id="menu">
+      <div class="contenedor">
+        <p class="etiqueta">Menú</p>
+        <h2>Lo que preparamos hoy</h2>
+        <div class="menu">
+          <div class="menu__col">
+            <h3>Café caliente</h3>
+            <ul>
+              <li><span>Espresso</span><span>₡1.500</span></li>
+              <li><span>Americano</span><span>₡1.800</span></li>
+              <li><span>Chorreado tradicional</span><span>₡1.900</span></li>
+              <li><span>Capuchino</span><span>₡2.300</span></li>
+              <li><span>Latte</span><span>₡2.500</span></li>
+              <li><span>V60 o Chemex</span><span>₡2.800</span></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <h3>Bebidas frías</h3>
+            <ul>
+              <li><span>Cold brew</span><span>₡2.600</span></li>
+              <li><span>Frappé de café</span><span>₡3.000</span></li>
+              <li><span>Limonada con hierbabuena</span><span>₡1.800</span></li>
+            </ul>
+            <h3>Extras</h3>
+            <ul>
+              <li><span>Leche de avena o almendra</span><span>+₡400</span></li>
+              <li><span>Shot extra de espresso</span><span>+₡600</span></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <h3>Para comer</h3>
+            <ul>
+              <li><span>Gallo pinto con huevo <small>hasta 11 a.m.</small></span><span>₡3.500</span></li>
+              <li><span>Empanada de queso</span><span>₡1.400</span></li>
+              <li><span>Queque de banano <small>vegano</small></span><span>₡1.600</span></li>
+              <li><span>Croissant de jamón y queso</span><span>₡2.200</span></li>
+            </ul>
+            <h3>Para llevar</h3>
+            <ul>
+              <li><span>Café en grano o molido, 340 g</span><span>₡6.500</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu__cta">
+          <p>¿No sabes qué pedir?</p>
+          <button class="boton" data-abrir-chat data-pregunta="No sé qué pedir, ¿qué me recomiendas?">Pídele una recomendación a Lía</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="seccion">
+      <div class="contenedor">
+        <p class="etiqueta">Lo que dicen</p>
+        <h2>Clientes que vuelven</h2>
+        <div class="tarjetas">
+          <figure class="cita">
+            <blockquote>“El mejor chorreado de Escalante. Y le pregunté al chat por opciones veganas a las 11 de la noche y me respondió al toque.”</blockquote>
+            <figcaption>Mariana R.</figcaption>
+          </figure>
+          <figure class="cita">
+            <blockquote>“Vengo a trabajar casi todos los días: buen WiFi, enchufes en cada mesa y el cold brew no tiene rival.”</blockquote>
+            <figcaption>Diego A.</figcaption>
+          </figure>
+          <figure class="cita">
+            <blockquote>“Compré la bolsa de 340 g para la casa y ya voy por la tercera. Se nota que el tostado es fresco.”</blockquote>
+            <figcaption>Sofía V.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISÍTANOS -->
+    <section class="seccion seccion--crema" id="visitanos">
+      <div class="contenedor visitanos">
+        <div>
+          <p class="etiqueta">Visítanos</p>
+          <h2>Te esperamos en Barrio Escalante</h2>
+          <p class="visitanos__dir">Calle 33, Barrio Escalante, San José</p>
+          <table class="horario">
+            <tr><th>Lunes a viernes</th><td>7:00 a.m. – 8:00 p.m.</td></tr>
+            <tr><th>Sábado</th><td>8:00 a.m. – 8:00 p.m.</td></tr>
+            <tr><th>Domingo</th><td>8:00 a.m. – 2:00 p.m.</td></tr>
+          </table>
+          <ul class="detalles">
+            <li>WiFi gratis y enchufes en todas las mesas</li>
+            <li>Terraza pet friendly</li>
+            <li>Efectivo, tarjeta y SINPE Móvil</li>
+            <li>Express por Uber Eats y DiDi Food</li>
+          </ul>
+        </div>
+        <div class="visitanos__caja">
+          <h3>¿Tienes alguna duda?</h3>
+          <p>Lía, nuestra barista virtual, responde al instante sobre el menú, los precios, el horario y las reservas.</p>
+          <button class="boton" data-abrir-chat>Abrir el chat</button>
+          <p class="visitanos__alt">Grupos de 6 o más: reservas por WhatsApp al +506 8888-0000.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span>© 2026 Café Cumbre</span>
+      <span>Proyecto académico: negocio ficticio con chatbot integrado.</span>
+    </div>
+  </footer>
+
+  <!-- WIDGET DEL CHAT -->
+  <button class="chat-burbuja" id="chat-burbuja" aria-label="Abrir chat con Lía" aria-controls="chat-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+  </button>
+
+  <section class="chat" id="chat-panel" aria-label="Chat con Lía" hidden>
+    <header class="chat__cabecera">
+      <div class="chat__avatar" aria-hidden="true">L</div>
+      <div>
+        <strong>Lía · Barista virtual</strong>
+        <span>Responde al instante</span>
+      </div>
+      <button class="chat__cerrar" id="chat-cerrar" aria-label="Cerrar chat">×</button>
+    </header>
+    <div class="chat__mensajes" id="chat-mensajes" aria-live="polite"></div>
+    <div class="chat__sugerencias" id="chat-sugerencias">
+      <button>¿Cuál es el horario?</button>
+      <button>¿Qué me recomiendas frío?</button>
+      <button>¿Tienen opciones veganas?</button>
+    </div>
+    <form class="chat__form" id="chat-form">
+      <input id="chat-input" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" maxlength="1000" aria-label="Mensaje">
+      <button type="submit" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <script src="chat.js"></script>
+</body>
+</html>
