@@ -107,6 +107,26 @@ button { font: inherit; cursor: pointer; }
   font-family: "Fraunces", serif; font-size: 1.3rem;
 }
 
+/* Promociones */
+.promo { border-top: 4px solid var(--caramelo); }
+.promo__precio {
+  display: inline-block; margin-bottom: 1rem; padding: .25rem .8rem; border-radius: 999px;
+  background: var(--crema-2); color: var(--tostado); font-weight: 600; font-size: .9rem;
+}
+
+/* Preguntas frecuentes */
+.faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; align-items: start; }
+.faq__texto { color: var(--texto-suave); margin-bottom: 1.5rem; }
+.faq__lista details { background: #fff; border-radius: var(--radio); margin-bottom: .8rem; box-shadow: 0 2px 8px rgba(43, 29, 20, .06); }
+.faq__lista summary {
+  cursor: pointer; padding: 1.1rem 1.3rem; font-weight: 600; list-style: none;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.faq__lista summary::-webkit-details-marker { display: none; }
+.faq__lista summary::after { content: "+"; color: var(--caramelo); font-size: 1.3rem; line-height: 1; }
+.faq__lista details[open] summary::after { content: "–"; }
+.faq__lista details p { padding: 0 1.3rem 1.1rem; color: var(--texto-suave); }
+
 /* Visítanos */
 .visitanos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
 .visitanos__dir { font-size: 1.15rem; font-weight: 600; margin-bottom: 1.5rem; }
@@ -183,7 +203,7 @@ button { font: inherit; cursor: pointer; }
 
 /* Responsive */
 @media (max-width: 860px) {
-  .hero__grid, .visitanos { grid-template-columns: 1fr; }
+  .hero__grid, .visitanos, .faq { grid-template-columns: 1fr; }
   .hero__ilustracion { order: -1; }
   .hero__ilustracion svg { max-width: 260px; }
   .tarjetas, .menu { grid-template-columns: 1fr; }

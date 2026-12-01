@@ -41,7 +41,7 @@ const TEXTO_MENU =
   "¿Quieres el precio de algo en específico?";
 
 const TEXTO_AYUDA =
-  "Puedo ayudarte con:\n- El menú y los precios\n- El horario y la ubicación\n- Opciones veganas\n- Reservas, pagos y express\n- Recomendarte qué pedir";
+  "Puedo ayudarte con:\n- El menú, los precios y las promociones\n- El horario y la ubicación\n- Opciones veganas\n- Reservas, pagos y express\n- Recomendarte qué pedir";
 
 // ===================== "CEREBRO" DEL BOT =====================
 const estado = { esperando: null }; // memoria corta de la conversación
@@ -135,6 +135,15 @@ const INTENCIONES = [
     id: "reserva",
     claves: ["reserv", "grupo", "cumplean", "evento", "mesa para", "personas"],
     responder: () => `Hacemos reservas para grupos de 6 o más personas. Escríbenos al WhatsApp ${WHATSAPP} con la fecha, la hora y la cantidad de personas.`,
+  },
+  {
+    id: "promo",
+    claves: ["promo", "descuento", "oferta", "2x1", "especial", "estudiant", "carne", "combo", "tarjeta cumbre", "sello", "decima"],
+    responder: (t) => {
+      if (contiene(t, ["estudiant", "carne"])) return "Los martes son de estudiantes: con tu carné vigente tienes 15 % de descuento en cualquier bebida, todo el día.";
+      if (contiene(t, ["tarjeta cumbre", "sello", "decima"])) return "Con la Tarjeta Cumbre juntas un sello por cada bebida. Al completar 9 sellos, ¡la décima va por la casa!";
+      return "Estas son nuestras promociones:\n- Mañanas de chorreado: chorreado + empanada por ₡2.900 (lunes a viernes, de 7:00 a 9:00 a.m.)\n- Martes de estudiantes: 15 % de descuento en bebidas con carné\n- Tarjeta Cumbre: tu décima bebida es gratis";
+    },
   },
   {
     id: "pagos",
