@@ -6,9 +6,11 @@ Funciona **sin servidor, sin API y sin costo**: todo corre en el navegador.
 
 ## Archivos
 
-- **`index.html`**: la landing page (encabezado, nosotros, menú, testimonios, ubicación y el widget del chat).
+- **`index.html`**: la landing page (portada, nosotros, carta, promociones, opiniones, galería, preguntas frecuentes, ubicación con mapa y el widget del chat).
 - **`styles.css`**: el diseño, adaptado también a celular.
+- **`main.js`**: interacciones de la página (menú del celular, pestañas de la carta y animaciones al hacer scroll).
 - **`chat.js`**: el chatbot. Contiene los datos del negocio, la lógica que entiende los mensajes y la interfaz del chat.
+- **`img/`**: fotografías libres de [Unsplash](https://unsplash.com).
 - **`docs/propuesta.md`**: problema, objetivos, alcance, tecnologías y arquitectura del proyecto.
 - **`docs/pruebas.md`**: las 27 preguntas con las que se probó el chatbot y sus resultados.
 

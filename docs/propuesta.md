@@ -21,7 +21,7 @@ Una landing page para **Café Cumbre**, una cafetería de especialidad ficticia 
 
 | Objetivo | Cómo se cumple |
 |---|---|
-| Presentar el negocio de forma atractiva | Landing page con hero, menú, promociones, testimonios, preguntas frecuentes y ubicación |
+| Presentar el negocio de forma atractiva | Landing page con fotografía real, carta por categorías, promociones, opiniones, galería, preguntas frecuentes y mapa |
 | Resolver dudas frecuentes sin intervención humana | Chatbot con más de 20 intenciones detectadas |
 | Funcionar en cualquier dispositivo | Diseño responsive (computadora, tablet y celular) |
 | Publicarse sin costo | HTML, CSS y JavaScript estáticos en GitHub Pages |
@@ -29,7 +29,7 @@ Una landing page para **Café Cumbre**, una cafetería de especialidad ficticia 
 ## 4. Alcance
 
 **Incluye:**
-- Landing page de una sola página con 8 secciones.
+- Landing page de una sola página con 9 secciones y menú adaptado a celular.
 - Widget de chat flotante con preguntas sugeridas.
 - Chatbot por reglas: detección de intenciones, reconocimiento de productos y memoria de contexto.
 
@@ -43,7 +43,9 @@ Una landing page para **Café Cumbre**, una cafetería de especialidad ficticia 
 
 - **HTML5**: estructura de la página.
 - **CSS3**: diseño, animaciones y versión para celular.
-- **JavaScript**: lógica del chatbot e interfaz del chat.
+- **JavaScript**: lógica del chatbot, interfaz del chat, pestañas de la carta y animaciones.
+- **Fotografía**: imágenes libres de Unsplash.
+- **Google Maps (embed)**: mapa de la ubicación.
 - **GitHub Pages**: publicación gratuita.
 
 ## 6. Arquitectura del chatbot

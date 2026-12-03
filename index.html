@@ -3,210 +3,285 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Café Cumbre · Café de altura en Barrio Escalante</title>
-  <meta name="description" content="Cafetería de especialidad en San José. Café de Tarrazú tostado cada semana. Pregúntale a Lía, nuestra barista virtual.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 24 L13 9 L18 17 L21 13 L28 24 Z' fill='%23c8743a'/></svg>">
+  <title>Café Cumbre · Café de especialidad en Barrio Escalante</title>
+  <meta name="description" content="Cafetería de especialidad en San José, Costa Rica. Café 100 % Tarrazú tostado cada semana. Pregúntale a Lía, nuestra barista virtual.">
+  <meta name="theme-color" content="#1f1510">
+  <meta property="og:title" content="Café Cumbre · Café de altura, tostado aquí mismo">
+  <meta property="og:description" content="Café 100 % Tarrazú tostado cada semana en Barrio Escalante, San José.">
+  <meta property="og:image" content="img/hero.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f1510'/><path d='M5 24 L13.5 10 L18 17 L21 13 L27 24 Z' fill='%23d08a52'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-  <header class="nav">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ NAVEGACIÓN ============ -->
+  <header class="nav" id="nav">
     <div class="contenedor nav__fila">
-      <a href="#inicio" class="logo">
+      <a href="#inicio" class="logo" aria-label="Café Cumbre, inicio">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25 L13 8 L18 16 L21.5 11.5 L29 25 Z"/></svg>
-        Café Cumbre
+        <span>Café Cumbre</span>
       </a>
-      <nav class="nav__enlaces" aria-label="Principal">
+      <nav class="nav__enlaces" id="nav-enlaces" aria-label="Principal">
         <a href="#nosotros">Nosotros</a>
         <a href="#menu">Menú</a>
         <a href="#promos">Promos</a>
-        <a href="#preguntas">Preguntas</a>
+        <a href="#opiniones">Opiniones</a>
         <a href="#visitanos">Visítanos</a>
+        <button class="boton boton--chico nav__cta" data-abrir-chat>Chatea con Lía</button>
       </nav>
-      <button class="boton boton--chico" data-abrir-chat>Chatea con Lía</button>
+      <button class="nav__hamburguesa" id="nav-hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-enlaces">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="inicio">
-      <div class="contenedor hero__grid">
-        <div>
-          <p class="etiqueta">Cafetería de especialidad · San José</p>
-          <h1>Café de altura,<br>tostado aquí mismo.</h1>
-          <p class="hero__texto">
-            Granos de Tarrazú cultivados a 1.600 metros, tostados cada semana en nuestra tienda
-            y preparados como te gusten: en espresso, chorreado o en V60.
-          </p>
-          <div class="hero__acciones">
-            <a href="#menu" class="boton">Ver el menú</a>
-            <button class="boton boton--borde" data-abrir-chat>Pregúntale a nuestra barista IA</button>
-          </div>
-        </div>
+  <main id="contenido">
 
-        <div class="hero__ilustracion" aria-hidden="true">
-          <svg viewBox="0 0 320 320">
-            <circle cx="160" cy="160" r="150" fill="#ead9c4"/>
-            <path d="M40 230 L120 110 L160 170 L190 130 L280 230 Z" fill="#d9bfa1"/>
-            <g class="vapor" fill="none" stroke="#9a6b4a" stroke-width="5" stroke-linecap="round">
-              <path d="M135 95 q-12 -18 0 -36 q12 -18 0 -36"/>
-              <path d="M165 95 q-12 -18 0 -36 q12 -18 0 -36"/>
-              <path d="M195 95 q-12 -18 0 -36 q12 -18 0 -36"/>
-            </g>
-            <path d="M95 115 h150 l-14 110 a24 24 0 0 1 -24 21 h-74 a24 24 0 0 1 -24 -21 Z" fill="#2b1d14"/>
-            <path d="M245 135 h12 a26 26 0 0 1 0 52 h-17" fill="none" stroke="#2b1d14" stroke-width="13"/>
-            <ellipse cx="170" cy="117" rx="75" ry="10" fill="#7a4a2a"/>
-            <path d="M120 165 h100" stroke="#c8743a" stroke-width="6" stroke-linecap="round"/>
-            <ellipse cx="170" cy="262" rx="105" ry="12" fill="#c9ab8a"/>
-          </svg>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__fondo" aria-hidden="true"></div>
+      <div class="contenedor hero__contenido">
+        <p class="etiqueta etiqueta--clara">Café de especialidad · San José</p>
+        <h1>Café de altura,<br><em>tostado aquí mismo.</em></h1>
+        <p class="hero__texto">
+          Granos 100 % Tarrazú cultivados a 1.600 metros, tostados cada semana en nuestra
+          tienda y preparados a tu manera.
+        </p>
+        <div class="hero__acciones">
+          <a href="#menu" class="boton">Ver el menú</a>
+          <button class="boton boton--vidrio" data-abrir-chat>
+            <span class="punto-vivo" aria-hidden="true"></span>
+            Pregúntale a nuestra barista virtual
+          </button>
         </div>
       </div>
-
       <div class="contenedor">
-        <ul class="datos">
+        <ul class="hero__datos">
           <li><strong>1.600 m</strong><span>de altura en Tarrazú</span></li>
-          <li><strong>Cada semana</strong><span>tostamos en casa</span></li>
+          <li><strong>Semanal</strong><span>tostado en casa</span></li>
+          <li><strong>4,9 / 5</strong><span>calificación de clientes</span></li>
           <li><strong>24/7</strong><span>Lía responde tus dudas</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- NOSOTROS -->
+    <!-- Franja de beneficios -->
+    <div class="franja" aria-label="Beneficios">
+      <div class="contenedor franja__fila">
+        <span>100 % Tarrazú</span><span>Tostado semanal</span><span>WiFi gratis</span>
+        <span>Terraza pet friendly</span><span>SINPE Móvil</span><span>Opciones veganas</span>
+      </div>
+    </div>
+
+    <!-- ============ NOSOTROS ============ -->
     <section class="seccion" id="nosotros">
-      <div class="contenedor">
-        <p class="etiqueta">Nosotros</p>
-        <h2>Del cafetal a tu taza, sin atajos.</h2>
-        <div class="tarjetas">
-          <article class="tarjeta">
-            <span class="tarjeta__num">01</span>
-            <h3>Origen conocido</h3>
-            <p>Compramos directo a fincas familiares de Tarrazú. Sabemos quién cultivó cada saco.</p>
-          </article>
-          <article class="tarjeta">
-            <span class="tarjeta__num">02</span>
-            <h3>Tostado fresco</h3>
-            <p>Tostamos en lotes pequeños cada semana para que el café llegue a tu taza en su punto.</p>
-          </article>
-          <article class="tarjeta">
-            <span class="tarjeta__num">03</span>
-            <h3>A tu manera</h3>
-            <p>Espresso, chorreado tradicional, V60 o Chemex. Y si no sabes cuál elegir, Lía te ayuda.</p>
-          </article>
+      <div class="contenedor nosotros">
+        <div class="nosotros__fotos revelar">
+          <img class="nosotros__foto-grande" src="img/local.jpg" alt="Barra de Café Cumbre con lámparas colgantes y máquinas de espresso" loading="lazy" width="1100" height="733">
+          <img class="nosotros__foto-chica" src="img/granos.jpg" alt="Granos de café recién tostados" loading="lazy" width="900" height="600">
+          <div class="nosotros__sello">
+            <strong>2019</strong>
+            <span>tostando en Escalante</span>
+          </div>
+        </div>
+        <div class="revelar">
+          <p class="etiqueta">Nosotros</p>
+          <h2>Del cafetal a tu taza, sin atajos.</h2>
+          <p class="parrafo-grande">
+            Café Cumbre nació de una idea simple: servir en San José el mismo café que se toma en las fincas de Tarrazú.
+            Por eso compramos directo a productores, tostamos en lotes pequeños y preparamos cada taza al momento.
+          </p>
+          <ul class="caracteristicas">
+            <li>
+              <span class="icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2C7 6 5 10 5 13a7 7 0 0 0 14 0c0-3-2-7-7-11z"/><path d="M12 8v12"/></svg>
+              </span>
+              <div>
+                <h3>Origen conocido</h3>
+                <p>Trabajamos con fincas familiares de Tarrazú. Sabemos quién cultivó cada saco.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3c2 3-2 4 0 7M8 5c1.5 2-1.5 3 0 5M16 5c1.5 2-1.5 3 0 5"/><path d="M4 13h16l-1.5 6a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5z"/></svg>
+              </span>
+              <div>
+                <h3>Tostado fresco</h3>
+                <p>Tostamos cada semana para que el café llegue a tu taza en su mejor punto.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h14l-5 7v6l-4 3v-9z"/></svg>
+              </span>
+              <div>
+                <h3>A tu manera</h3>
+                <p>Espresso, chorreado, V60 o Chemex. Si no sabes cuál elegir, Lía te ayuda.</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- MENÚ -->
+    <!-- ============ MENÚ ============ -->
     <section class="seccion seccion--oscura" id="menu">
       <div class="contenedor">
-        <p class="etiqueta">Menú</p>
-        <h2>Lo que preparamos hoy</h2>
-        <div class="menu">
-          <div class="menu__col">
-            <h3>Café caliente</h3>
-            <ul>
-              <li><span>Espresso</span><span>₡1.500</span></li>
-              <li><span>Americano</span><span>₡1.800</span></li>
-              <li><span>Chorreado tradicional</span><span>₡1.900</span></li>
-              <li><span>Capuchino</span><span>₡2.300</span></li>
-              <li><span>Latte</span><span>₡2.500</span></li>
-              <li><span>V60 o Chemex</span><span>₡2.800</span></li>
-            </ul>
-          </div>
-          <div class="menu__col">
-            <h3>Bebidas frías</h3>
-            <ul>
-              <li><span>Cold brew</span><span>₡2.600</span></li>
-              <li><span>Frappé de café</span><span>₡3.000</span></li>
-              <li><span>Limonada con hierbabuena</span><span>₡1.800</span></li>
-            </ul>
-            <h3>Extras</h3>
-            <ul>
-              <li><span>Leche de avena o almendra</span><span>+₡400</span></li>
-              <li><span>Shot extra de espresso</span><span>+₡600</span></li>
-            </ul>
-          </div>
-          <div class="menu__col">
-            <h3>Para comer</h3>
-            <ul>
-              <li><span>Gallo pinto con huevo <small>hasta 11 a.m.</small></span><span>₡3.500</span></li>
-              <li><span>Empanada de queso</span><span>₡1.400</span></li>
-              <li><span>Queque de banano <small>vegano</small></span><span>₡1.600</span></li>
-              <li><span>Croissant de jamón y queso</span><span>₡2.200</span></li>
-            </ul>
-            <h3>Para llevar</h3>
-            <ul>
-              <li><span>Café en grano o molido, 340 g</span><span>₡6.500</span></li>
-            </ul>
-          </div>
+        <div class="encabezado encabezado--centro revelar">
+          <p class="etiqueta">Nuestra carta</p>
+          <h2>Lo que preparamos hoy</h2>
+          <p>Precios en colones, impuestos incluidos.</p>
         </div>
-        <div class="menu__cta">
-          <p>¿No sabes qué pedir?</p>
-          <button class="boton" data-abrir-chat data-pregunta="No sé qué pedir, ¿qué me recomiendas?">Pídele una recomendación a Lía</button>
+
+        <div class="pestanas revelar" role="tablist" aria-label="Categorías del menú">
+          <button role="tab" id="tab-caliente" aria-controls="panel-caliente" aria-selected="true" data-foto="img/latte.jpg" data-alt="Latte con arte en la espuma">Café caliente</button>
+          <button role="tab" id="tab-frio" aria-controls="panel-frio" aria-selected="false" tabindex="-1" data-foto="img/cold-brew.jpg" data-alt="Vaso de cold brew con leche y hielo">Bebidas frías</button>
+          <button role="tab" id="tab-comer" aria-controls="panel-comer" aria-selected="false" tabindex="-1" data-foto="img/capuchinos.jpg" data-alt="Mesa con capuchinos">Para comer</button>
+          <button role="tab" id="tab-llevar" aria-controls="panel-llevar" aria-selected="false" tabindex="-1" data-foto="img/granos.jpg" data-alt="Granos de café tostados">Para llevar</button>
+        </div>
+
+        <div class="carta revelar">
+          <figure class="carta__foto">
+            <img id="carta-foto" src="img/latte.jpg" alt="Latte con arte en la espuma" loading="lazy" width="900" height="600">
+          </figure>
+
+          <div class="carta__paneles">
+            <div class="panel" role="tabpanel" id="panel-caliente" aria-labelledby="tab-caliente">
+              <ul class="platos">
+                <li><div><h3>Espresso</h3><p>Extracción corta e intensa, con notas a chocolate oscuro.</p></div><span>₡1.500</span></li>
+                <li><div><h3>Americano</h3><p>Espresso alargado con agua caliente.</p></div><span>₡1.800</span></li>
+                <li><div><h3>Chorreado tradicional</h3><p>En chorreador de tela, como en casa de la abuela.</p></div><span>₡1.900</span></li>
+                <li><div><h3>Capuchino</h3><p>Espresso, leche texturizada y espuma cremosa.</p></div><span>₡2.300</span></li>
+                <li><div><h3>Latte</h3><p>Más leche, más suave. Pídelo con avena o almendra.</p></div><span>₡2.500</span></li>
+                <li><div><h3>V60 o Chemex</h3><p>Filtrado al momento para resaltar las notas del grano.</p></div><span>₡2.800</span></li>
+              </ul>
+              <p class="platos__extras">Extras: leche de avena o almendra +₡400 · shot extra de espresso +₡600</p>
+            </div>
+
+            <div class="panel" role="tabpanel" id="panel-frio" aria-labelledby="tab-frio" hidden>
+              <ul class="platos">
+                <li><div><h3>Cold brew</h3><p>Infusionado en frío durante 18 horas. Suave y poco ácido.</p></div><span>₡2.600</span></li>
+                <li><div><h3>Frappé de café</h3><p>Café, leche y hielo licuados. Cremoso y dulce.</p></div><span>₡3.000</span></li>
+                <li><div><h3>Limonada con hierbabuena</h3><p>Recién exprimida, sin café y muy refrescante.</p></div><span>₡1.800</span></li>
+              </ul>
+              <p class="platos__extras">Cualquier bebida fría se puede pedir con leche vegetal (+₡400).</p>
+            </div>
+
+            <div class="panel" role="tabpanel" id="panel-comer" aria-labelledby="tab-comer" hidden>
+              <ul class="platos">
+                <li><div><h3>Gallo pinto con huevo</h3><p>Con natilla. Se sirve hasta las 11:00 a.m.</p></div><span>₡3.500</span></li>
+                <li><div><h3>Empanada de queso</h3><p>Horneada todos los días en la mañana.</p></div><span>₡1.400</span></li>
+                <li><div><h3>Queque de banano <small>Vegano</small></h3><p>La receta de la casa, ideal con un chorreado.</p></div><span>₡1.600</span></li>
+                <li><div><h3>Croissant de jamón y queso</h3><p>De mantequilla, tostado al momento.</p></div><span>₡2.200</span></li>
+              </ul>
+            </div>
+
+            <div class="panel" role="tabpanel" id="panel-llevar" aria-labelledby="tab-llevar" hidden>
+              <ul class="platos">
+                <li><div><h3>Café Cumbre, bolsa de 340 g</h3><p>Tarrazú tostado esta semana, en grano o molido a tu gusto.</p></div><span>₡6.500</span></li>
+              </ul>
+              <p class="platos__extras">También por express: Uber Eats y DiDi Food.</p>
+            </div>
+
+            <div class="carta__cta">
+              <p>¿No sabes qué pedir?</p>
+              <button class="boton" data-abrir-chat data-pregunta="No sé qué pedir, ¿qué me recomiendas?">Pide una recomendación a Lía</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PROMOCIONES -->
+    <!-- ============ PROMOCIONES ============ -->
     <section class="seccion" id="promos">
       <div class="contenedor">
-        <p class="etiqueta">Promociones</p>
-        <h2>Para volver todas las semanas</h2>
-        <div class="tarjetas">
-          <article class="tarjeta promo">
-            <span class="promo__precio">₡2.900</span>
+        <div class="encabezado revelar">
+          <p class="etiqueta">Promociones</p>
+          <h2>Para volver todas las semanas</h2>
+        </div>
+        <div class="promos">
+          <article class="promo promo--destacada revelar">
+            <span class="promo__insignia">Más popular</span>
+            <p class="promo__precio">₡2.900</p>
             <h3>Mañanas de chorreado</h3>
             <p>Chorreado tradicional + empanada de queso. De lunes a viernes, de 7:00 a 9:00 a.m.</p>
           </article>
-          <article class="tarjeta promo">
-            <span class="promo__precio">15 % menos</span>
+          <article class="promo revelar">
+            <p class="promo__precio">−15 %</p>
             <h3>Martes de estudiantes</h3>
             <p>Presenta tu carné vigente y obtén 15 % de descuento en cualquier bebida, todo el día.</p>
           </article>
-          <article class="tarjeta promo">
-            <span class="promo__precio">10.ª gratis</span>
+          <article class="promo revelar">
+            <p class="promo__precio">10.ª gratis</p>
             <h3>Tarjeta Cumbre</h3>
-            <p>Junta un sello por cada bebida. Al completar 9 sellos, tu décima bebida va por la casa.</p>
+            <p>Un sello por cada bebida. Al completar 9 sellos, tu décima bebida va por la casa.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIOS -->
-    <section class="seccion">
+    <!-- ============ OPINIONES ============ -->
+    <section class="seccion seccion--arena" id="opiniones">
       <div class="contenedor">
-        <p class="etiqueta">Lo que dicen</p>
-        <h2>Clientes que vuelven</h2>
-        <div class="tarjetas">
-          <figure class="cita">
-            <blockquote>“El mejor chorreado de Escalante. Y le pregunté al chat por opciones veganas a las 11 de la noche y me respondió al toque.”</blockquote>
-            <figcaption>Mariana R.</figcaption>
+        <div class="encabezado encabezado--fila revelar">
+          <div>
+            <p class="etiqueta">Opiniones</p>
+            <h2>Clientes que vuelven</h2>
+          </div>
+          <div class="calificacion">
+            <strong>4,9</strong>
+            <div>
+              <span class="estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+              <span>Promedio de más de 300 reseñas</span>
+            </div>
+          </div>
+        </div>
+        <div class="opiniones">
+          <figure class="opinion revelar">
+            <span class="estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+            <blockquote>“El mejor chorreado de Escalante. Le pregunté al chat por opciones veganas a las 11 de la noche y me respondió al toque.”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">MR</span><span><strong>Mariana R.</strong>Clienta frecuente</span></figcaption>
           </figure>
-          <figure class="cita">
-            <blockquote>“Vengo a trabajar casi todos los días: buen WiFi, enchufes en cada mesa y el cold brew no tiene rival.”</blockquote>
-            <figcaption>Diego A.</figcaption>
+          <figure class="opinion revelar">
+            <span class="estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+            <blockquote>“Vengo a trabajar casi todos los días: buen WiFi, enchufes en cada mesa y un cold brew que no tiene rival.”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">DA</span><span><strong>Diego A.</strong>Diseñador freelance</span></figcaption>
           </figure>
-          <figure class="cita">
+          <figure class="opinion revelar">
+            <span class="estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
             <blockquote>“Compré la bolsa de 340 g para la casa y ya voy por la tercera. Se nota que el tostado es fresco.”</blockquote>
-            <figcaption>Sofía V.</figcaption>
+            <figcaption><span class="avatar" aria-hidden="true">SV</span><span><strong>Sofía V.</strong>Amante del V60</span></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- PREGUNTAS FRECUENTES -->
+    <!-- ============ GALERÍA ============ -->
+    <section class="galeria" aria-label="Galería de fotos">
+      <img src="img/brindis.jpg" alt="Amigos brindando con capuchinos" loading="lazy" width="700" height="467">
+      <img src="img/metodo.jpg" alt="Café molido, granos y un latte sobre una tabla de madera" loading="lazy" width="700" height="467">
+      <img src="img/espresso.jpg" alt="Espresso en vaso de vidrio a la luz del sol" loading="lazy" width="700" height="467">
+      <img src="img/portafiltro.jpg" alt="Portafiltro con café recién molido" loading="lazy" width="700" height="467">
+      <img src="img/taza.jpg" alt="Taza de café negro vista desde arriba" loading="lazy" width="700" height="467">
+    </section>
+
+    <!-- ============ PREGUNTAS FRECUENTES ============ -->
     <section class="seccion" id="preguntas">
       <div class="contenedor faq">
-        <div>
+        <div class="revelar">
           <p class="etiqueta">Preguntas frecuentes</p>
           <h2>Lo que más nos preguntan</h2>
-          <p class="faq__texto">¿No encuentras tu respuesta? Lía te contesta al instante.</p>
+          <p class="parrafo-grande">¿No encuentras tu respuesta? Lía te contesta al instante, a cualquier hora.</p>
           <button class="boton" data-abrir-chat>Preguntarle a Lía</button>
         </div>
-        <div class="faq__lista">
+        <div class="faq__lista revelar">
           <details>
             <summary>¿Puedo ir a trabajar o a estudiar?</summary>
             <p>¡Claro! Tenemos WiFi gratis y enchufes en todas las mesas.</p>
@@ -235,45 +310,96 @@
       </div>
     </section>
 
-    <!-- VISÍTANOS -->
-    <section class="seccion seccion--crema" id="visitanos">
+    <!-- ============ VISÍTANOS ============ -->
+    <section class="seccion seccion--arena" id="visitanos">
       <div class="contenedor visitanos">
-        <div>
+        <div class="revelar">
           <p class="etiqueta">Visítanos</p>
           <h2>Te esperamos en Barrio Escalante</h2>
-          <p class="visitanos__dir">Calle 33, Barrio Escalante, San José</p>
-          <table class="horario">
-            <tr><th>Lunes a viernes</th><td>7:00 a.m. – 8:00 p.m.</td></tr>
-            <tr><th>Sábado</th><td>8:00 a.m. – 8:00 p.m.</td></tr>
-            <tr><th>Domingo</th><td>8:00 a.m. – 2:00 p.m.</td></tr>
-          </table>
-          <ul class="detalles">
-            <li>WiFi gratis y enchufes en todas las mesas</li>
-            <li>Terraza pet friendly</li>
-            <li>Efectivo, tarjeta y SINPE Móvil</li>
-            <li>Express por Uber Eats y DiDi Food</li>
-          </ul>
+          <div class="info">
+            <div class="info__bloque">
+              <h3>Dirección</h3>
+              <p>Calle 33, Barrio Escalante<br>San José, Costa Rica</p>
+            </div>
+            <div class="info__bloque">
+              <h3>Horario</h3>
+              <table class="horario">
+                <tr><th>Lunes a viernes</th><td>7:00 a.m. – 8:00 p.m.</td></tr>
+                <tr><th>Sábado</th><td>8:00 a.m. – 8:00 p.m.</td></tr>
+                <tr><th>Domingo</th><td>8:00 a.m. – 2:00 p.m.</td></tr>
+              </table>
+            </div>
+            <div class="info__bloque">
+              <h3>Contacto</h3>
+              <p>WhatsApp: +506 8888-0000<br>Reservas para grupos de 6 o más</p>
+            </div>
+          </div>
+          <div class="visitanos__acciones">
+            <button class="boton" data-abrir-chat>Abrir el chat</button>
+            <a class="boton boton--borde" href="https://www.google.com/maps/search/?api=1&query=Barrio+Escalante+San+Jose+Costa+Rica" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
         </div>
-        <div class="visitanos__caja">
-          <h3>¿Tienes alguna duda?</h3>
-          <p>Lía, nuestra barista virtual, responde al instante sobre el menú, los precios, el horario y las reservas.</p>
-          <button class="boton" data-abrir-chat>Abrir el chat</button>
-          <p class="visitanos__alt">Grupos de 6 o más: reservas por WhatsApp al +506 8888-0000.</p>
+        <div class="mapa revelar">
+          <iframe
+            title="Mapa de Barrio Escalante, San José"
+            src="https://www.google.com/maps?q=Barrio+Escalante,+San+Jos%C3%A9,+Costa+Rica&z=15&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ============ PIE DE PÁGINA ============ -->
   <footer class="pie">
-    <div class="contenedor pie__fila">
-      <span>© 2026 Café Cumbre</span>
-      <span>Proyecto académico: negocio ficticio con chatbot integrado.</span>
+    <div class="contenedor pie__grid">
+      <div>
+        <a href="#inicio" class="logo logo--claro">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25 L13 8 L18 16 L21.5 11.5 L29 25 Z"/></svg>
+          <span>Café Cumbre</span>
+        </a>
+        <p class="pie__lema">Café de altura, tostado aquí mismo. Desde 2019 en Barrio Escalante.</p>
+        <div class="redes">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Explora</h3>
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#promos">Promociones</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Horario</h3>
+        <ul>
+          <li>Lun a vie · 7:00 a.m. – 8:00 p.m.</li>
+          <li>Sábado · 8:00 a.m. – 8:00 p.m.</li>
+          <li>Domingo · 8:00 a.m. – 2:00 p.m.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li>Calle 33, Barrio Escalante</li>
+          <li>San José, Costa Rica</li>
+          <li>+506 8888-0000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contenedor pie__legal">
+      <span>© <span id="anio">2026</span> Café Cumbre. Proyecto académico: negocio ficticio.</span>
+      <span>Fotografías: Unsplash</span>
     </div>
   </footer>
 
-  <!-- WIDGET DEL CHAT -->
+  <!-- ============ WIDGET DEL CHAT ============ -->
   <button class="chat-burbuja" id="chat-burbuja" aria-label="Abrir chat con Lía" aria-controls="chat-panel" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+    <span class="chat-burbuja__aviso">¿Dudas? Pregúntame</span>
   </button>
 
   <section class="chat" id="chat-panel" aria-label="Chat con Lía" hidden>
@@ -281,14 +407,17 @@
       <div class="chat__avatar" aria-hidden="true">L</div>
       <div>
         <strong>Lía · Barista virtual</strong>
-        <span>Responde al instante</span>
+        <span><i class="punto-vivo" aria-hidden="true"></i> En línea · responde al instante</span>
       </div>
-      <button class="chat__cerrar" id="chat-cerrar" aria-label="Cerrar chat">×</button>
+      <button class="chat__cerrar" id="chat-cerrar" aria-label="Cerrar chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </header>
     <div class="chat__mensajes" id="chat-mensajes" aria-live="polite"></div>
     <div class="chat__sugerencias" id="chat-sugerencias">
       <button>¿Cuál es el horario?</button>
       <button>¿Qué me recomiendas frío?</button>
+      <button>¿Tienen promociones?</button>
       <button>¿Tienen opciones veganas?</button>
     </div>
     <form class="chat__form" id="chat-form">
@@ -299,6 +428,7 @@
     </form>
   </section>
 
+  <script src="main.js"></script>
   <script src="chat.js"></script>
 </body>
 </html>
