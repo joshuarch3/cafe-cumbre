@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Cumbre · Exposición del proyecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0f0a07; }
+body { font-family: 'Inter', Arial, sans-serif; color: #1f1510; }
+
+/* Lienzo de 1920x1080 escalado a la ventana */
+#escenario { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; }
+.slide {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  padding: 128px; overflow: hidden;
+  background: #f8f4ee; color: #1f1510;
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 0s linear 400ms;
+}
+.slide.activa { opacity: 1; visibility: visible; transition: opacity 400ms ease; }
+.slide.oscuro { background: #1f1510; color: #f8f4ee; }
+.slide.arena { background: #efe6da; }
+.slide.acento { background: #c0743d; color: #1f1510; }
+
+.titulo { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.1; margin-bottom: 56px; }
+.cuerpo { font-size: 32px; line-height: 1.45; color: #6a5c51; }
+.oscuro .cuerpo { color: #cdbcab; }
+.acento .cuerpo { color: #2c1f17; }
+.etiqueta { font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #9f5b2c; margin-bottom: 24px; }
+.oscuro .etiqueta { color: #d9955f; }
+.acento .etiqueta { color: #1f1510; }
+.nota { font-size: 24px; line-height: 1.4; color: #6a5c51; }
+
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.entra { opacity: 0; }
+.activa .entra { animation: subir 500ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 120ms + 150ms); }
+
+/* Portada */
+.portada { justify-content: flex-end; }
+.fondo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.velo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(20,13,9,.94) 0%, rgba(20,13,9,.62) 55%, rgba(20,13,9,.25) 100%); }
+.portada-texto { position: relative; display: flex; flex-direction: column; width: 1100px; }
+.portada-titulo { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 120px; line-height: 1.05; color: #f8f4ee; margin-bottom: 24px; }
+.portada-sub { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 44px; line-height: 1.2; color: #d9955f; margin-bottom: 56px; }
+.portada-autor { font-size: 28px; color: #cdbcab; }
+.portada-autor strong { color: #f8f4ee; font-weight: 600; }
+
+/* Tarjetas */
+.fila-tarjetas { display: flex; gap: 32px; }
+.tarjeta { flex: 1; background: #fff; border: 1px solid #e4d8c8; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.arena .tarjeta { background: #f8f4ee; }
+.tarjeta-titulo { font-size: 32px; font-weight: 600; line-height: 1.2; }
+.tarjeta-texto { font-size: 24px; line-height: 1.45; color: #6a5c51; }
+.oscuro .tarjeta-texto { color: #cdbcab; }
+.tarjeta-num { font-family: 'Fraunces', Georgia, serif; font-size: 44px; line-height: 1; color: #d9955f; }
+
+.burbujas { display: flex; flex-wrap: wrap; gap: 24px 32px; margin-bottom: 56px; }
+.burbuja { background: #c0743d; color: #f8f4ee; font-size: 32px; font-weight: 600; padding: 28px 36px; border-radius: 32px 32px 32px 8px; }
+
+.dos-columnas { display: flex; gap: 72px; align-items: center; flex: 1; }
+.columna-texto { flex: 1; display: flex; flex-direction: column; }
+.captura-web { width: 1000px; height: 625px; object-fit: cover; object-position: top; border-radius: 20px; box-shadow: 0 30px 60px -20px rgba(31,21,16,.45); }
+.captura-movil { width: 380px; height: 822px; object-fit: contain; border-radius: 36px; box-shadow: 0 30px 60px -20px rgba(31,21,16,.45); }
+
+.lista-puntos { display: flex; flex-direction: column; gap: 28px; margin-bottom: 48px; }
+.punto { display: flex; gap: 24px; align-items: flex-start; }
+.punto-marca { flex: none; width: 16px; height: 16px; border-radius: 8px; background: #c0743d; margin-top: 16px; }
+.punto-texto { flex: 1; font-size: 32px; line-height: 1.4; }
+.pastilla { align-self: flex-start; background: #1f1510; color: #f8f4ee; font-size: 24px; font-weight: 600; padding: 16px 28px; border-radius: 999px; text-decoration: none; }
+.cuadricula { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
+
+.pasos { display: flex; align-items: stretch; gap: 20px; margin-bottom: 56px; }
+.paso { flex: 1; background: #2c1f17; border: 1px solid #3d2c21; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+.flecha { font-family: 'Fraunces', Georgia, serif; font-size: 44px; color: #d9955f; align-self: center; }
+
+.ejemplos { display: flex; flex-direction: column; gap: 8px; margin-bottom: 64px; }
+.ejemplo { font-family: 'Fraunces', Georgia, serif; font-size: 120px; line-height: 1.1; }
+.ejemplo s { opacity: .55; }
+
+.pasos-pedido { display: flex; flex-direction: column; gap: 28px; }
+.paso-pedido { display: flex; gap: 28px; align-items: flex-start; }
+.paso-pedido-num { flex: none; width: 56px; height: 56px; border-radius: 28px; background: #1f1510; color: #f8f4ee; font-size: 24px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.paso-pedido-texto { flex: 1; font-size: 32px; line-height: 1.4; padding-top: 4px; }
+
+.cifras { display: flex; gap: 32px; margin-bottom: 64px; }
+.cifra { flex: 1; border-top: 4px solid #c0743d; padding-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.cifra-num { font-family: 'Fraunces', Georgia, serif; font-size: 120px; line-height: 1; }
+.cifra-texto { font-size: 24px; line-height: 1.4; color: #6a5c51; }
+
+.url { align-self: flex-start; background: #c0743d; color: #1f1510; font-family: 'Fraunces', Georgia, serif; font-size: 72px; line-height: 1.1; padding: 24px 48px; border-radius: 24px; margin-bottom: 72px; text-decoration: none; }
+.guion { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.guion-linea { display: flex; gap: 20px; align-items: flex-start; }
+.guion-num { font-family: 'Fraunces', Georgia, serif; font-size: 44px; line-height: 1; color: #d9955f; width: 40px; }
+.guion-texto { font-size: 32px; line-height: 1.35; color: #f8f4ee; }
+.guion-detalle { font-size: 24px; color: #cdbcab; }
+
+.foto-derecha { position: absolute; left: 1040px; top: 0; width: 880px; height: 1080px; object-fit: cover; }
+.cierre-texto { width: 800px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
+.cierre-titulo { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 120px; line-height: 1.05; color: #f8f4ee; margin-bottom: 16px; }
+.cierre-sub { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 44px; color: #d9955f; margin-bottom: 72px; }
+.enlaces { display: flex; flex-direction: column; gap: 28px; }
+.enlace-etiqueta { font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #d9955f; margin-bottom: 4px; }
+.enlace-valor { font-size: 32px; color: #f8f4ee; }
+
+/* Notas del orador: ocultas en las diapositivas */
+.slide aside { display: none; }
+
+/* Controles */
+#barra { position: fixed; left: 0; bottom: 0; height: 4px; background: #c0743d; transition: width 300ms ease; z-index: 5; }
+#controles { position: fixed; right: 20px; bottom: 16px; display: flex; align-items: center; gap: 8px; z-index: 6; font: 600 14px 'Inter', sans-serif; color: #cdbcab; opacity: .35; transition: opacity 200ms; }
+#controles:hover, body.mostrar-controles #controles { opacity: 1; }
+#controles button { background: rgba(31,21,16,.85); color: #f8f4ee; border: 1px solid #3d2c21; border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; }
+#controles button:hover { background: #c0743d; color: #1f1510; }
+#contador { background: rgba(31,21,16,.85); padding: 8px 12px; border-radius: 8px; min-width: 64px; text-align: center; }
+#notas { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(15,10,7,.95); color: #f8f4ee; font: 20px/1.5 'Inter', sans-serif; padding: 20px 28px 64px; border-top: 2px solid #c0743d; z-index: 4; display: none; }
+#notas.visible { display: block; }
+#notas b { color: #d9955f; display: block; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+#ayuda { position: fixed; left: 20px; bottom: 16px; font: 13px 'Inter', sans-serif; color: #8a7a6c; z-index: 6; transition: opacity 600ms; }
+</style>
+</head>
+<body>
+<div id="escenario">
+
+<section class="slide oscuro portada">
+<img class="fondo" src="../img/hero.jpg" alt="Barista preparando café de filtrado">
+<div class="velo"></div>
+<div class="portada-texto">
+<p class="etiqueta entra" style="--i:0">Proyecto final · Módulo de Inteligencia Artificial</p>
+<h1 class="portada-titulo entra" style="--i:1">Café Cumbre</h1>
+<p class="portada-sub entra" style="--i:2">Landing page con chatbot integrado</p>
+<p class="portada-autor entra" style="--i:3"><strong>Joshua</strong> · IDEPI Fundepos · Diciembre 2026</p>
+</div>
+<aside>Buenas, mi nombre es Joshua y les presento mi proyecto final: Café Cumbre. Es la página web de una cafetería de especialidad ficticia en Barrio Escalante, con un chatbot integrado que se llama Lía. Cumple los dos requisitos mínimos del proyecto, la landing page y el chatbot, y le agregué algunas cosas extra que les voy a mostrar.</aside>
+</section>
+
+<section class="slide">
+<p class="etiqueta">El problema</p>
+<h2 class="titulo">Las mismas preguntas, todo el día</h2>
+<div class="burbujas">
+<p class="burbuja entra" style="--i:0">¿A qué hora abren?</p>
+<p class="burbuja entra" style="--i:1">¿Dónde quedan?</p>
+<p class="burbuja entra" style="--i:2">¿Tienen opciones veganas?</p>
+<p class="burbuja entra" style="--i:3">¿Puedo pedir para llevar?</p>
+</div>
+<div class="fila-tarjetas">
+<div class="tarjeta"><p class="tarjeta-titulo">Fuera de horario</p><p class="tarjeta-texto">Los clientes escriben de noche o en fin de semana y nadie les responde.</p></div>
+<div class="tarjeta"><p class="tarjeta-titulo">Tiempo del personal</p><p class="tarjeta-texto">Los baristas dejan la barra para contestar lo mismo una y otra vez.</p></div>
+<div class="tarjeta"><p class="tarjeta-titulo">Clientes que se van</p><p class="tarjeta-texto">Si nadie responde rápido, el cliente busca otra cafetería.</p></div>
+</div>
+<aside>Una cafetería pequeña recibe siempre las mismas preguntas: horario, ubicación, si hay opciones veganas, si se puede pedir para llevar. Muchas llegan fuera de horario y nadie las contesta, y en horas pico el personal tiene que dejar la barra para responder. Eso es tiempo perdido y clientes que se van.</aside>
+</section>
+
+<section class="slide arena">
+<div class="dos-columnas">
+<div class="columna-texto">
+<p class="etiqueta">La solución</p>
+<h2 class="titulo">Una página web con una barista virtual</h2>
+<p class="cuerpo" style="margin-bottom: 48px;">La landing page muestra el menú, las promociones y la ubicación. Lía, el chatbot, atiende a los clientes las 24 horas.</p>
+<a class="pastilla" href="https://joshuarch3.github.io/cafe-cumbre/" target="_blank" rel="noopener">joshuarch3.github.io/cafe-cumbre</a>
+</div>
+<img class="captura-web entra" src="img/web-home.png" alt="Portada de la página web de Café Cumbre">
+</div>
+<aside>Mi solución es una landing page para Café Cumbre. Tiene el menú con precios en colones, promociones, opiniones, preguntas frecuentes y un mapa de Google. Y en la esquina está Lía, la barista virtual, que responde a cualquier hora. La página está publicada gratis en GitHub Pages, en este link.</aside>
+</section>
+
+<section class="slide">
+<div class="dos-columnas">
+<div class="columna-texto">
+<p class="etiqueta">El chatbot</p>
+<h2 class="titulo">Lía, la barista virtual</h2>
+<div class="lista-puntos">
+<div class="punto entra" style="--i:0"><div class="punto-marca"></div><p class="punto-texto">Responde horario, ubicación, pagos, wifi, opciones veganas y sin gluten</p></div>
+<div class="punto entra" style="--i:1"><div class="punto-marca"></div><p class="punto-texto">Recomienda una bebida según lo que te apetezca: frío, caliente o dulce</p></div>
+<div class="punto entra" style="--i:2"><div class="punto-marca"></div><p class="punto-texto">Toma pedidos con cantidades y calcula el total en colones</p></div>
+<div class="punto entra" style="--i:3"><div class="punto-marca"></div><p class="punto-texto">Si no sabe algo, pasa la conversación a una persona por Instagram</p></div>
+</div>
+<p class="nota">Reconoce 22 tipos de preguntas distintas.</p>
+</div>
+<img class="captura-movil entra" style="--i:2" src="img/web-recomienda.png" alt="Chat en el celular: Lía recomienda un cold brew">
+</div>
+<aside>Lía hace cuatro cosas principales. Responde las dudas comunes, recomienda bebidas, toma pedidos y, cuando no sabe algo, ofrece pasar la conversación a una persona por mensaje directo de Instagram. Aquí ven en el celular cómo, si uno escribe "no sé qué pedir", le pregunta si quiere algo frío o caliente y le recomienda un producto, con botones para agregarlo al pedido.</aside>
+</section>
+
+<section class="slide oscuro">
+<p class="etiqueta">Cómo funciona</p>
+<h2 class="titulo">Cómo piensa Lía, paso a paso</h2>
+<div class="pasos">
+<div class="paso entra" style="--i:0"><p class="tarjeta-num">1</p><p class="tarjeta-titulo">Normalizar</p><p class="tarjeta-texto">Pasa el mensaje a minúsculas y quita las tildes.</p></div>
+<p class="flecha">→</p>
+<div class="paso entra" style="--i:1"><p class="tarjeta-num">2</p><p class="tarjeta-titulo">Corregir errores</p><p class="tarjeta-texto">Reconoce palabras mal escritas, como "capuchno".</p></div>
+<p class="flecha">→</p>
+<div class="paso entra" style="--i:2"><p class="tarjeta-num">3</p><p class="tarjeta-titulo">Detectar la intención</p><p class="tarjeta-texto">Da puntos a cada tema según las palabras clave y elige el mejor.</p></div>
+<p class="flecha">→</p>
+<div class="paso entra" style="--i:3"><p class="tarjeta-num">4</p><p class="tarjeta-titulo">Responder</p><p class="tarjeta-texto">Contesta y ofrece botones para seguir la conversación.</p></div>
+</div>
+<p class="cuerpo">Todo corre en el navegador: sin servidor y sin costo de API.</p>
+<aside>Lía es un chatbot por reglas: no usa una API de inteligencia artificial pagada. Primero normaliza el mensaje, o sea, lo pasa a minúsculas y le quita las tildes. Luego corrige errores de escritura. Después le da puntos a cada intención, por ejemplo horario o pedido, según las palabras clave que encuentre, y elige la que tiene más puntos. Por último responde y muestra botones. Además recuerda el contexto: si le pregunta algo y uno contesta "frío", sabe de qué se está hablando.</aside>
+</section>
+
+<section class="slide acento" style="justify-content: center;">
+<p class="etiqueta">Tolerancia a errores</p>
+<div class="ejemplos">
+<p class="ejemplo entra" style="--i:0">capuchno → capuchino</p>
+<p class="ejemplo entra" style="--i:1">orario → horario</p>
+</div>
+<p class="cuerpo" style="width: 1300px;">Con la distancia de Levenshtein, Lía mide cuántas letras hay que cambiar para llegar a una palabra conocida. Si es una sola, la entiende igual.</p>
+<aside>Este es el detalle del que estoy más orgulloso. La gente escribe rápido y con errores. Usé un algoritmo que se llama distancia de Levenshtein: cuenta cuántas letras hay que agregar, quitar o cambiar para pasar de una palabra a otra. Si a "capuchno" le falta una letra para ser "capuchino", Lía lo entiende. Una coincidencia con error vale medio punto y una exacta vale un punto, así no confunde palabras parecidas como "expreso" y "express".</aside>
+</section>
+
+<section class="slide">
+<div class="dos-columnas">
+<div class="columna-texto">
+<p class="etiqueta">Pedidos</p>
+<h2 class="titulo">De un mensaje a un pedido listo</h2>
+<div class="pasos-pedido">
+<div class="paso-pedido entra" style="--i:0"><p class="paso-pedido-num">1</p><p class="paso-pedido-texto">El cliente escribe: <em>"quiero 2 capuchinos y una empanada"</em></p></div>
+<div class="paso-pedido entra" style="--i:1"><p class="paso-pedido-num">2</p><p class="paso-pedido-texto">Lía detecta los productos y las cantidades, en números o en palabras</p></div>
+<div class="paso-pedido entra" style="--i:2"><p class="paso-pedido-num">3</p><p class="paso-pedido-texto">Arma el carrito y calcula el total: <strong>₡6.000</strong></p></div>
+<div class="paso-pedido entra" style="--i:3"><p class="paso-pedido-num">4</p><p class="paso-pedido-texto">El cliente copia el pedido y lo envía por Instagram</p></div>
+</div>
+</div>
+<img class="captura-movil entra" style="--i:2" src="img/web-pedido.png" alt="Chat en el celular con un pedido confirmado por ₡6.000">
+</div>
+<aside>Lía también toma pedidos. Si escribo "quiero 2 capuchinos y una empanada", detecta los productos y las cantidades, aunque escriba "dos" con letras, arma el carrito y calcula el total en colones. Al final ofrece dos botones: copiar el pedido y abrir el mensaje directo de Instagram de la cafetería para enviarlo.</aside>
+</section>
+
+<section class="slide arena">
+<p class="etiqueta">Redes sociales · Extra</p>
+<h2 class="titulo">Un solo canal: Instagram @seguraq4</h2>
+<div class="fila-tarjetas">
+<div class="tarjeta entra" style="--i:0"><p class="tarjeta-num">1</p><p class="tarjeta-titulo">En la página</p><p class="tarjeta-texto">La sección de Instagram, el pie de página y las reservas llevan a la misma cuenta.</p></div>
+<div class="tarjeta entra" style="--i:1"><p class="tarjeta-num">2</p><p class="tarjeta-titulo">En el chatbot</p><p class="tarjeta-texto">Lía envía al cliente al mensaje directo para reservar, consultar alergias o mandar su pedido.</p></div>
+<div class="tarjeta entra" style="--i:2"><p class="tarjeta-num">3</p><p class="tarjeta-titulo">Con Zernio</p><p class="tarjeta-texto">La cuenta está conectada a Zernio, que permite programar publicaciones de forma automática.</p></div>
+</div>
+<aside>Como extra, conecté las redes sociales. Elegí un solo canal para no dispersar a los clientes: Instagram, la cuenta arroba seguraq4. Toda la página y el chatbot llevan a esa cuenta. Además la vinculé con Zernio, una herramienta para automatizar redes sociales, que permite programar publicaciones sin tener que subirlas a mano.</aside>
+</section>
+
+<section class="slide">
+<p class="etiqueta">Pruebas</p>
+<h2 class="titulo">Lo probé antes de entregarlo</h2>
+<div class="cifras">
+<div class="cifra entra" style="--i:0"><p class="cifra-num">40</p><p class="cifra-texto">preguntas de prueba al chatbot, todas aprobadas</p></div>
+<div class="cifra entra" style="--i:1"><p class="cifra-num">22</p><p class="cifra-texto">tipos de pregunta que Lía reconoce</p></div>
+<div class="cifra entra" style="--i:2"><p class="cifra-num">0</p><p class="cifra-texto">errores en la consola, en computadora y en celular</p></div>
+</div>
+<p class="etiqueta">Errores que encontré y corregí</p>
+<div class="cuadricula">
+<div class="punto"><div class="punto-marca"></div><p class="punto-texto">"gratis" activaba las promociones por error</p></div>
+<div class="punto"><div class="punto-marca"></div><p class="punto-texto">"expreso" se confundía con "express"</p></div>
+<div class="punto"><div class="punto-marca"></div><p class="punto-texto">En el celular, el título no cabía en la pantalla</p></div>
+<div class="punto"><div class="punto-marca"></div><p class="punto-texto">El botón del chat tapaba datos de la portada</p></div>
+</div>
+<aside>Antes de entregar, probé el chatbot con 40 preguntas reales y todas pasan. Están documentadas en docs/pruebas.md. Las pruebas me ayudaron a encontrar errores: por ejemplo, la palabra "gratis" activaba las promociones cuando no debía, y "expreso" se confundía con "express". También ajusté la versión para celular. Todos esos errores están corregidos.</aside>
+</section>
+
+<section class="slide oscuro" style="justify-content: center;">
+<p class="etiqueta">Demo en vivo</p>
+<a class="url entra" href="https://joshuarch3.github.io/cafe-cumbre/" target="_blank" rel="noopener">joshuarch3.github.io/cafe-cumbre</a>
+<div class="guion">
+<div class="guion-linea entra" style="--i:1"><p class="guion-num">1</p><div><p class="guion-texto">Recorrer la página</p><p class="guion-detalle">Menú, promociones, mapa</p></div></div>
+<div class="guion-linea entra" style="--i:2"><p class="guion-num">2</p><div><p class="guion-texto">Preguntar "¿cuál es el orario?"</p><p class="guion-detalle">Con el error a propósito</p></div></div>
+<div class="guion-linea entra" style="--i:3"><p class="guion-num">3</p><div><p class="guion-texto">Decir "no sé qué pedir"</p><p class="guion-detalle">Pedir una recomendación</p></div></div>
+<div class="guion-linea entra" style="--i:4"><p class="guion-num">4</p><div><p class="guion-texto">Pedir "2 capuchinos y una empanada"</p><p class="guion-detalle">Ver el total y enviarlo por Instagram</p></div></div>
+</div>
+<aside>Ahora les muestro la página funcionando (hagan clic en el link, se abre en otra pestaña). Recorro rápido la página y luego abro el chat. Primero pregunto el horario escrito con error, "orario", para que vean que lo entiende. Después le digo que no sé qué pedir, y por último hago un pedido de dos capuchinos y una empanada para que vean el total y el botón de Instagram.</aside>
+</section>
+
+<section class="slide">
+<p class="etiqueta">Próximos pasos</p>
+<h2 class="titulo">Cómo podría crecer el proyecto</h2>
+<div class="fila-tarjetas">
+<div class="tarjeta entra" style="--i:0"><p class="tarjeta-num">1</p><p class="tarjeta-titulo">IA generativa</p><p class="tarjeta-texto">Conectar Lía a un modelo de lenguaje para responder preguntas que no están en sus reglas.</p></div>
+<div class="tarjeta entra" style="--i:1"><p class="tarjeta-num">2</p><p class="tarjeta-titulo">Pago en línea</p><p class="tarjeta-texto">Pagar el pedido desde el chat, por ejemplo con SINPE Móvil o tarjeta.</p></div>
+<div class="tarjeta entra" style="--i:2"><p class="tarjeta-num">3</p><p class="tarjeta-titulo">Publicaciones automáticas</p><p class="tarjeta-texto">Usar Zernio para publicar la promoción del día en Instagram cada mañana.</p></div>
+</div>
+<aside>Si el proyecto siguiera, haría tres cosas. Primero, conectar Lía a un modelo de inteligencia artificial generativa para que responda preguntas que no están en sus reglas; no lo hice ahora porque esas APIs tienen costo. Segundo, permitir pagar el pedido desde el chat. Y tercero, aprovechar Zernio para publicar la promoción del día en Instagram de forma automática.</aside>
+</section>
+
+<section class="slide oscuro">
+<img class="foto-derecha" src="../img/local.jpg" alt="Interior de una cafetería">
+<div class="cierre-texto">
+<h2 class="cierre-titulo entra" style="--i:0">¡Gracias!</h2>
+<p class="cierre-sub entra" style="--i:1">¿Preguntas?</p>
+<div class="enlaces">
+<div class="entra" style="--i:2"><p class="enlace-etiqueta">Página</p><p class="enlace-valor">joshuarch3.github.io/cafe-cumbre</p></div>
+<div class="entra" style="--i:3"><p class="enlace-etiqueta">Código</p><p class="enlace-valor">github.com/joshuarch3/cafe-cumbre</p></div>
+<div class="entra" style="--i:4"><p class="enlace-etiqueta">Instagram</p><p class="enlace-valor">@seguraq4</p></div>
+</div>
+</div>
+<aside>Eso es todo. Les dejo el link de la página, el repositorio con el código y la documentación, y la cuenta de Instagram. Muchas gracias, ¿tienen alguna pregunta?</aside>
+</section>
+
+</div>
+
+<div id="barra"></div>
+<div id="notas"><b>Notas del orador</b><p id="notas-texto"></p></div>
+<p id="ayuda">← → para avanzar · N: notas · F: pantalla completa</p>
+<div id="controles">
+<button id="btn-anterior" aria-label="Diapositiva anterior">←</button>
+<span id="contador">1 / 12</span>
+<button id="btn-siguiente" aria-label="Diapositiva siguiente">→</button>
+<button id="btn-notas" aria-label="Mostrar notas">Notas</button>
+<button id="btn-pantalla" aria-label="Pantalla completa">⛶</button>
+</div>
+
+<script>
+(function () {
+  var escenario = document.getElementById("escenario");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var barra = document.getElementById("barra");
+  var contador = document.getElementById("contador");
+  var notas = document.getElementById("notas");
+  var notasTexto = document.getElementById("notas-texto");
+  var actual = 0;
+
+  function escalar() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    escenario.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+
+  function ir(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    slides[actual].classList.remove("activa");
+    actual = n;
+    slides[actual].classList.add("activa");
+    contador.textContent = (actual + 1) + " / " + slides.length;
+    barra.style.width = ((actual + 1) / slides.length * 100) + "%";
+    var aside = slides[actual].querySelector("aside");
+    notasTexto.textContent = aside ? aside.textContent : "";
+    if (location.hash !== "#" + (actual + 1)) history.replaceState(null, "", "#" + (actual + 1));
+  }
+
+  function pantallaCompleta() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  }
+
+  document.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Enter") { e.preventDefault(); ir(actual + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); ir(actual - 1); }
+    else if (k === "Home") ir(0);
+    else if (k === "End") ir(slides.length - 1);
+    else if (k === "n" || k === "N") notas.classList.toggle("visible");
+    else if (k === "f" || k === "F") pantallaCompleta();
+  });
+
+  document.getElementById("btn-anterior").onclick = function () { ir(actual - 1); };
+  document.getElementById("btn-siguiente").onclick = function () { ir(actual + 1); };
+  document.getElementById("btn-notas").onclick = function () { notas.classList.toggle("visible"); };
+  document.getElementById("btn-pantalla").onclick = pantallaCompleta;
+
+  // Deslizar en el celular
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) ir(actual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  setTimeout(function () { document.getElementById("ayuda").style.opacity = 0; }, 6000);
+  window.addEventListener("resize", escalar);
+  escalar();
+  var inicial = parseInt(location.hash.slice(1), 10);
+  ir(isNaN(inicial) ? 0 : inicial - 1);
+})();
+</script>
+</body>
+</html>

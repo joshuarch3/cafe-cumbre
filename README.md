@@ -16,6 +16,8 @@ Funciona **sin servidor, sin API y sin costo**: todo corre en el navegador.
 
 **Sitio publicado:** https://joshuarch3.github.io/cafe-cumbre/
 
+**Presentación de la exposición:** https://joshuarch3.github.io/cafe-cumbre/presentacion/ (flechas para avanzar, N para ver las notas, F para pantalla completa)
+
 ## Cómo abrirlo
 
 Haz doble clic en `index.html`. Necesitas internet solo para cargar las fuentes tipográficas.
