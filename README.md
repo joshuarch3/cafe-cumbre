@@ -14,7 +14,7 @@ Funciona **sin servidor, sin API y sin costo**: todo corre en el navegador.
 - **`docs/propuesta.md`**: problema, objetivos, alcance, tecnologías y arquitectura del proyecto.
 - **`docs/pruebas.md`**: las 27 preguntas con las que se probó el chatbot y sus resultados.
 
-**Sitio publicado:** https://joshuarch3.github.io/trabajo-final/
+**Sitio publicado:** https://joshuarch3.github.io/cafe-cumbre/
 
 ## Cómo abrirlo
 
