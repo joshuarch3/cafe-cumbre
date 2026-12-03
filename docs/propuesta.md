@@ -19,7 +19,7 @@ Una landing page para **Café Cumbre**, una cafetería de especialidad ficticia 
 - Entiende mensajes con errores de ortografía.
 - Deriva a una persona (mensaje directo en Instagram) las consultas que no sabe responder, en lugar de inventar.
 
-Además, la cuenta de Instagram del negocio (@seguraq4) está vinculada a **Zernio** para automatizar las publicaciones en redes sociales.
+La única red social del negocio es Instagram (@seguraq4), integrada en la página y en el chatbot.
 
 ## 3. Objetivos
 
@@ -39,8 +39,8 @@ Además, la cuenta de Instagram del negocio (@seguraq4) está vinculada a **Zern
 
 **No incluye (mejoras futuras):**
 - Conexión a un modelo de IA generativa (por ejemplo, la API de Claude) para entender preguntas más libres.
-- Pedidos en línea y pagos.
 - Pago en línea de los pedidos.
+- Publicación automática en Instagram (por ejemplo, la promoción del día).
 - Panel para que el dueño edite el menú sin tocar código.
 
 ## 5. Tecnologías
@@ -50,7 +50,6 @@ Además, la cuenta de Instagram del negocio (@seguraq4) está vinculada a **Zern
 - **JavaScript**: lógica del chatbot, interfaz del chat, pestañas de la carta y animaciones.
 - **Fotografía**: imágenes libres de Unsplash.
 - **Google Maps (embed)**: mapa de la ubicación.
-- **Zernio**: gestión y programación de publicaciones en Instagram.
 - **GitHub Pages**: publicación gratuita.
 
 ## 6. Arquitectura del chatbot
@@ -87,5 +86,5 @@ Mensaje del usuario
 | 3 | Programar el chatbot y el widget de chat |
 | 4 | Probar el bot con preguntas reales (ver `pruebas.md`) |
 | 5 | Publicar en GitHub Pages |
-| 6 | Mejorar el bot (pedidos, errores de ortografía, respuestas rápidas) y vincular Instagram con Zernio |
+| 6 | Mejorar el bot (pedidos, errores de ortografía, respuestas rápidas) y dejar Instagram como única red social |
 | 7 | Exposición final |

@@ -49,9 +49,9 @@ Lía es un **chatbot basado en reglas que detecta intenciones**. Cada vez que re
 
 Para agregar un tema nuevo, añade una intención en la lista `INTENCIONES` de `chat.js`, con sus palabras clave y su respuesta.
 
-## Redes sociales y Zernio
+## Redes sociales
 
-La única red de la página es **Instagram ([@seguraq4](https://www.instagram.com/seguraq4/))**: aparece en la sección "Síguenos", en el contacto, en el pie de página y en el chatbot. La cuenta está vinculada a **Zernio**, una herramienta para programar y automatizar las publicaciones (el café del día y las promociones). Si cambias de cuenta, actualiza la constante `INSTAGRAM` en `chat.js` y los enlaces de `index.html`.
+La única red de la página es **Instagram ([@seguraq4](https://www.instagram.com/seguraq4/))**: aparece en la sección "Síguenos", en el contacto, en el pie de página y en el chatbot, que envía al cliente al mensaje directo para reservar o mandar su pedido. Si cambias de cuenta, actualiza la constante `INSTAGRAM` en `chat.js` y los enlaces de `index.html`.
 
 ## Guion para la exposición (5 minutos)
 
@@ -64,5 +64,5 @@ La única red de la página es **Instagram ([@seguraq4](https://www.instagram.co
    - "¿Tienen algo sin gluten?" (admite que no hay y ofrece hablar con una persona)
    - "¿Quién ganó el mundial?" (reconoce que no sabe y redirige)
 4. **Cómo está hecho (1 min):** mostrar `chat.js` y explicar los 8 pasos de arriba.
-5. **Automatización de redes (30 s):** mostrar que la cuenta de Instagram de la página está vinculada a Zernio para programar publicaciones.
-6. **Mejoras futuras (30 s):** conectarlo a un modelo de IA generativa (por ejemplo, la API de Claude) para que entienda preguntas más libres, y recibir los pedidos directamente con pago en línea.
+5. **Redes sociales (30 s):** mostrar la sección "Síguenos" y el botón del chat que abre el mensaje directo de Instagram.
+6. **Mejoras futuras (30 s):** conectarlo a un modelo de IA generativa (por ejemplo, la API de Claude) para que entienda preguntas más libres, recibir los pedidos con pago en línea y programar publicaciones automáticas en Instagram.
