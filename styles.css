@@ -258,7 +258,14 @@ h3 { font-size: 1.15rem; }
   background: var(--arena); color: var(--tostado); font-weight: 600; font-size: .85rem;
 }
 
-/* ---------- Galería ---------- */
+/* ---------- Galería / Instagram ---------- */
+.enlace { color: var(--caramelo-oscuro); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.enlace:hover { color: var(--caramelo); }
+.boton__icono { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.galeria-seccion { padding-top: clamp(4rem, 8vw, 6rem); }
+.galeria__cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.galeria__cabecera h2 { margin-bottom: .4rem; }
+.galeria__cabecera p:not(.etiqueta) { color: var(--texto-suave); }
 .galeria { display: grid; grid-template-columns: repeat(5, 1fr); }
 .galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(.92); transition: filter var(--transicion); }
 .galeria img:hover { filter: saturate(1.1) brightness(1.05); }
@@ -304,12 +311,12 @@ h3 { font-size: 1.15rem; }
 .pie h3 { font-family: "Inter", sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--crema); margin-bottom: 1.1rem; }
 .pie ul { list-style: none; display: grid; gap: .55rem; }
 .pie ul a:hover { color: var(--caramelo-claro); }
-.redes { display: flex; gap: .6rem; }
-.redes a {
+.redes { display: inline-flex; align-items: center; gap: .7rem; color: var(--crema); font-weight: 500; }
+.redes__icono {
   width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
   border: 1px solid rgba(255, 255, 255, .15); transition: background var(--transicion), border-color var(--transicion);
 }
-.redes a:hover { background: var(--caramelo); border-color: var(--caramelo); color: var(--blanco); }
+.redes:hover .redes__icono { background: var(--caramelo); border-color: var(--caramelo); color: var(--blanco); }
 .redes svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .pie__legal { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.8rem; font-size: .83rem; color: #8d7c6f; }
 
@@ -367,6 +374,21 @@ h3 { font-size: 1.15rem; }
 .msj--bot { background: var(--blanco); align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(31, 21, 16, .08); }
 .msj--yo { background: var(--caramelo); color: var(--blanco); align-self: flex-end; border-bottom-right-radius: 4px; }
 .msj--error { background: #fbe9e7; color: #8a2c1d; align-self: flex-start; }
+
+/* Botones de respuesta rápida y acciones dentro de la conversación */
+.chat__rapidas, .msj-acciones { display: flex; flex-wrap: wrap; gap: .4rem; max-width: 92%; animation: entrar .25s ease both; }
+.chat__rapidas button {
+  border: 1px solid var(--caramelo); background: var(--blanco); color: var(--caramelo-oscuro);
+  border-radius: 999px; padding: .38rem .85rem; font-size: .8rem; font-weight: 500; transition: all var(--transicion);
+}
+.chat__rapidas button:hover { background: var(--caramelo); color: var(--blanco); }
+.msj-acciones a, .msj-acciones button {
+  display: inline-flex; align-items: center; gap: .4rem; border: none; border-radius: 10px;
+  background: var(--espresso); color: var(--crema); padding: .55rem .95rem; font-size: .82rem; font-weight: 600;
+  transition: background var(--transicion);
+}
+.msj-acciones a:hover, .msj-acciones button:hover { background: var(--caramelo); color: var(--blanco); }
+.msj-acciones a::after { content: "↗"; font-size: .85em; opacity: .8; }
 
 .escribiendo { display: flex; gap: 4px; padding: .95rem 1rem; }
 .escribiendo i { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-suave); animation: rebote 1s infinite; }

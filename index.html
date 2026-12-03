@@ -264,12 +264,25 @@
     </section>
 
     <!-- ============ GALERÍA ============ -->
-    <section class="galeria" aria-label="Galería de fotos">
+    <section class="galeria-seccion" aria-labelledby="titulo-instagram">
+      <div class="contenedor galeria__cabecera revelar">
+        <div>
+          <p class="etiqueta">Instagram</p>
+          <h2 id="titulo-instagram">Síguenos en @seguraq4</h2>
+          <p>El café del día, las promos y lo nuevo de la barra, todas las semanas.</p>
+        </div>
+        <a class="boton" href="https://www.instagram.com/seguraq4/" target="_blank" rel="noopener">
+          <svg class="boton__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Seguir en Instagram
+        </a>
+      </div>
+    <div class="galeria">
       <img src="img/brindis.jpg" alt="Amigos brindando con capuchinos" loading="lazy" width="700" height="467">
       <img src="img/metodo.jpg" alt="Café molido, granos y un latte sobre una tabla de madera" loading="lazy" width="700" height="467">
       <img src="img/espresso.jpg" alt="Espresso en vaso de vidrio a la luz del sol" loading="lazy" width="700" height="467">
       <img src="img/portafiltro.jpg" alt="Portafiltro con café recién molido" loading="lazy" width="700" height="467">
       <img src="img/taza.jpg" alt="Taza de café negro vista desde arriba" loading="lazy" width="700" height="467">
+    </div>
     </section>
 
     <!-- ============ PREGUNTAS FRECUENTES ============ -->
@@ -292,7 +305,7 @@
           </details>
           <details>
             <summary>¿Hacen reservas?</summary>
-            <p>Sí, para grupos de 6 o más personas. Escríbenos al WhatsApp +506 8888-0000.</p>
+            <p>Sí, para grupos de 6 o más personas. Escríbenos por mensaje directo en Instagram: <a class="enlace" href="https://ig.me/m/seguraq4" target="_blank" rel="noopener">@seguraq4</a>.</p>
           </details>
           <details>
             <summary>¿Venden café para preparar en casa?</summary>
@@ -331,7 +344,7 @@
             </div>
             <div class="info__bloque">
               <h3>Contacto</h3>
-              <p>WhatsApp: +506 8888-0000<br>Reservas para grupos de 6 o más</p>
+              <p>Instagram: <a class="enlace" href="https://www.instagram.com/seguraq4/" target="_blank" rel="noopener">@seguraq4</a><br>Reservas para grupos de 6 o más por mensaje directo</p>
             </div>
           </div>
           <div class="visitanos__acciones">
@@ -358,11 +371,10 @@
           <span>Café Cumbre</span>
         </a>
         <p class="pie__lema">Café de altura, tostado aquí mismo. Desde 2019 en Barrio Escalante.</p>
-        <div class="redes">
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
-          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
-        </div>
+        <a class="redes" href="https://www.instagram.com/seguraq4/" target="_blank" rel="noopener" aria-label="Instagram de Café Cumbre">
+          <span class="redes__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          @seguraq4
+        </a>
       </div>
       <div>
         <h3>Explora</h3>
@@ -386,7 +398,7 @@
         <ul>
           <li>Calle 33, Barrio Escalante</li>
           <li>San José, Costa Rica</li>
-          <li>+506 8888-0000</li>
+          <li><a href="https://www.instagram.com/seguraq4/" target="_blank" rel="noopener">Instagram: @seguraq4</a></li>
         </ul>
       </div>
     </div>
@@ -418,7 +430,7 @@
       <button>¿Cuál es el horario?</button>
       <button>¿Qué me recomiendas frío?</button>
       <button>¿Tienen promociones?</button>
-      <button>¿Tienen opciones veganas?</button>
+      <button>¿Cómo hago un pedido?</button>
     </div>
     <form class="chat__form" id="chat-form">
       <input id="chat-input" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" maxlength="1000" aria-label="Mensaje">
