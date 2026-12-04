@@ -50,6 +50,7 @@ La única red social del negocio es Instagram (@seguraq4), integrada en la pági
 - **JavaScript**: lógica del chatbot, interfaz del chat, pestañas de la carta y animaciones.
 - **Fotografía**: imágenes libres de Unsplash.
 - **Google Maps (embed)**: mapa de la ubicación.
+- **InsForge (PostgreSQL)**: backend que guarda los mensajes del chat y los pedidos confirmados.
 - **GitHub Pages**: publicación gratuita.
 
 ## 6. Arquitectura del chatbot

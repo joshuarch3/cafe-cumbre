@@ -197,7 +197,7 @@ body { font-family: 'Inter', Arial, sans-serif; color: #1f1510; }
 <p class="flecha">→</p>
 <div class="paso entra" style="--i:3"><p class="tarjeta-num">4</p><p class="tarjeta-titulo">Responder</p><p class="tarjeta-texto">Contesta y ofrece botones para seguir la conversación.</p></div>
 </div>
-<p class="cuerpo">Todo corre en el navegador: sin servidor y sin costo de API.</p>
+<p class="cuerpo">Lía piensa en el navegador del cliente: responde al instante y sin costo de API.</p>
 <aside>Lía es un chatbot por reglas: no usa una API de inteligencia artificial pagada. Primero normaliza el mensaje, o sea, lo pasa a minúsculas y le quita las tildes. Luego corrige errores de escritura. Después le da puntos a cada intención, por ejemplo horario o pedido, según las palabras clave que encuentre, y elige la que tiene más puntos. Por último responde y muestra botones. Además recuerda el contexto: si le pregunta algo y uno contesta "frío", sabe de qué se está hablando.</aside>
 </section>
 
@@ -226,6 +226,23 @@ body { font-family: 'Inter', Arial, sans-serif; color: #1f1510; }
 <img class="captura-movil entra" style="--i:2" src="img/web-pedido.png" alt="Chat en el celular con un pedido confirmado por ₡6.000">
 </div>
 <aside>Lía también toma pedidos. Si escribo "quiero 2 capuchinos y una empanada", detecta los productos y las cantidades, aunque escriba "dos" con letras, arma el carrito y calcula el total en colones. Al final ofrece dos botones: copiar el pedido y abrir el mensaje directo de Instagram de la cafetería para enviarlo.</aside>
+</section>
+
+<section class="slide oscuro">
+<p class="etiqueta">Backend · Extra</p>
+<h2 class="titulo">Cada mensaje y cada pedido se guardan en InsForge</h2>
+<div class="pasos">
+<div class="paso entra" style="--i:0"><p class="tarjeta-num">1</p><p class="tarjeta-titulo">El cliente escribe</p><p class="tarjeta-texto">Pregunta algo o confirma su pedido en el chat de la página.</p></div>
+<p class="flecha">→</p>
+<div class="paso entra" style="--i:1"><p class="tarjeta-num">2</p><p class="tarjeta-titulo">Lía responde</p><p class="tarjeta-texto">Detecta la intención y responde al instante, en el navegador.</p></div>
+<p class="flecha">→</p>
+<div class="paso entra" style="--i:2"><p class="tarjeta-num">3</p><p class="tarjeta-titulo">InsForge guarda</p><p class="tarjeta-texto">El mensaje, su intención y el pedido con el total quedan en una base PostgreSQL.</p></div>
+</div>
+<div class="cuadricula">
+<div class="punto"><div class="punto-marca"></div><p class="punto-texto" style="color:#f8f4ee;">La página solo puede <strong>agregar</strong> datos: no puede leerlos ni borrarlos</p></div>
+<div class="punto"><div class="punto-marca"></div><p class="punto-texto" style="color:#f8f4ee;">Si InsForge falla, el chat sigue funcionando igual</p></div>
+</div>
+<aside>Como extra, conecté la página a InsForge, una plataforma de backend con base de datos PostgreSQL. Cada vez que un cliente escribe en el chat, se guarda el mensaje junto con la intención que detectó Lía, y cuando confirma un pedido, se guarda el detalle con el total. Así la cafetería tiene un registro real de qué preguntan los clientes y qué piden. Lo hice seguro: la página usa una clave pública que solo permite agregar filas; para leer los datos hace falta la clave de administrador. Y si InsForge se cae, el chat sigue funcionando. En la demo puedo hacer un pedido y mostrar cómo aparece en el panel de InsForge.</aside>
 </section>
 
 <section class="slide arena">
@@ -264,9 +281,9 @@ body { font-family: 'Inter', Arial, sans-serif; color: #1f1510; }
 <div class="guion-linea entra" style="--i:1"><p class="guion-num">1</p><div><p class="guion-texto">Recorrer la página</p><p class="guion-detalle">Menú, promociones, mapa</p></div></div>
 <div class="guion-linea entra" style="--i:2"><p class="guion-num">2</p><div><p class="guion-texto">Preguntar "¿cuál es el orario?"</p><p class="guion-detalle">Con el error a propósito</p></div></div>
 <div class="guion-linea entra" style="--i:3"><p class="guion-num">3</p><div><p class="guion-texto">Decir "no sé qué pedir"</p><p class="guion-detalle">Pedir una recomendación</p></div></div>
-<div class="guion-linea entra" style="--i:4"><p class="guion-num">4</p><div><p class="guion-texto">Pedir "2 capuchinos y una empanada"</p><p class="guion-detalle">Ver el total y enviarlo por Instagram</p></div></div>
+<div class="guion-linea entra" style="--i:4"><p class="guion-num">4</p><div><p class="guion-texto">Pedir "2 capuchinos y una empanada"</p><p class="guion-detalle">Confirmar y verlo guardado en InsForge</p></div></div>
 </div>
-<aside>Ahora les muestro la página funcionando (hagan clic en el link, se abre en otra pestaña). Recorro rápido la página y luego abro el chat. Primero pregunto el horario escrito con error, "orario", para que vean que lo entiende. Después le digo que no sé qué pedir, y por último hago un pedido de dos capuchinos y una empanada para que vean el total y el botón de Instagram.</aside>
+<aside>Ahora les muestro la página funcionando (hagan clic en el link, se abre en otra pestaña). Recorro rápido la página y luego abro el chat. Primero pregunto el horario escrito con error, "orario", para que vean que lo entiende. Después le digo que no sé qué pedir, y por último hago un pedido de dos capuchinos y una empanada, lo confirmo, y abro el panel de InsForge (Database, tabla pedidos) para que vean que quedó guardado con el total.</aside>
 </section>
 
 <section class="slide">
@@ -301,7 +318,7 @@ body { font-family: 'Inter', Arial, sans-serif; color: #1f1510; }
 <p id="ayuda">← → para avanzar · N: notas · F: pantalla completa</p>
 <div id="controles">
 <button id="btn-anterior" aria-label="Diapositiva anterior">←</button>
-<span id="contador">1 / 12</span>
+<span id="contador">1 / 13</span>
 <button id="btn-siguiente" aria-label="Diapositiva siguiente">→</button>
 <button id="btn-notas" aria-label="Mostrar notas">Notas</button>
 <button id="btn-pantalla" aria-label="Pantalla completa">⛶</button>

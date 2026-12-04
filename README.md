@@ -49,6 +49,15 @@ Lía es un **chatbot basado en reglas que detecta intenciones**. Cada vez que re
 
 Para agregar un tema nuevo, añade una intención en la lista `INTENCIONES` de `chat.js`, con sus palabras clave y su respuesta.
 
+## Backend con InsForge
+
+Cada mensaje del chat (con la intención que detectó Lía) se guarda en la tabla `mensajes`, y cada pedido confirmado (detalle y total) en la tabla `pedidos`, en una base PostgreSQL de [InsForge](https://insforge.dev).
+
+- La conexión está en la constante `INSFORGE` de `chat.js` y usa la **anon key**, que es pública: solo permite **insertar** filas, no leerlas, modificarlas ni borrarlas (permisos y políticas RLS en [`insforge/tablas.sql`](insforge/tablas.sql)).
+- Para ver los datos: panel de InsForge → Database.
+- Si InsForge no responde, el chat sigue funcionando; solo no se guarda ese mensaje.
+- La clave de administrador **nunca** va en el código de la página.
+
 ## Redes sociales
 
 La única red de la página es **Instagram ([@seguraq4](https://www.instagram.com/seguraq4/))**: aparece en la sección "Síguenos", en el contacto, en el pie de página y en el chatbot, que envía al cliente al mensaje directo para reservar o mandar su pedido. Si cambias de cuenta, actualiza la constante `INSTAGRAM` en `chat.js` y los enlaces de `index.html`.
