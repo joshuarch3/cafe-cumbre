@@ -12,6 +12,14 @@ const INSTAGRAM = "seguraq4";
 const URL_INSTAGRAM = `https://www.instagram.com/${INSTAGRAM}/`;
 const URL_MENSAJE = `https://ig.me/m/${INSTAGRAM}`; // abre un mensaje directo en Instagram
 
+// Backend en InsForge: guarda los mensajes y los pedidos confirmados.
+// Usa SOLO la anon key (pública); nunca pongas aquí la admin key.
+// Si url o anonKey quedan vacíos, el chat funciona igual pero no guarda nada.
+const INSFORGE = {
+  url: "https://tye3sgin.us-east.insforge.app",
+  anonKey: "anon_a5669c3581fcb8b81b115b817080b02831f8088d5f14bb96a73bde8f9eb4f312", // clave pública: solo permite insertar
+};
+
 const PRODUCTOS = [
   { claves: ["espresso", "expreso", "expresso"], nombre: "Espresso", monto: 1500 },
   { claves: ["americano"], nombre: "Americano", monto: 1800 },
@@ -56,6 +64,8 @@ const estado = {
   esperando: null, // pregunta que Lía dejó pendiente
   ultimos: [],     // últimos productos de los que se habló (para "agregar al pedido")
   pedido: [],      // [{ producto, cantidad }]
+  intencion: null, // tema del último mensaje (se guarda en InsForge)
+  confirmado: null, // pedido recién confirmado { detalle, total } (se guarda en InsForge)
 };
 
 // ===================== HERRAMIENTAS DE TEXTO =====================
@@ -347,17 +357,20 @@ const INTENCIONES = [
 // Devuelve { texto, opciones?: [botones de respuesta rápida], acciones?: [enlaces o copiar] }
 function responder(mensaje) {
   const t = normalizar(mensaje);
+  estado.intencion = null;
   if (!t) return { texto: "¿Me lo escribes de nuevo?" };
 
   // 1. Si Lía hizo una pregunta antes, intenta usar esta respuesta para eso.
   if (estado.esperando === "recomendacion") {
     estado.esperando = null;
     const r = recomendar(t);
+    estado.intencion = "recomendacion";
     if (r) return responderRecomendacion(r);
   }
 
   const productos = detectarProductos(t);
   const quierePedir = contiene(t, VERBOS_PEDIDO);
+  estado.intencion = "pedido"; // los pasos 2 y 3 son del pedido; si no aplica, el paso 4 lo cambia
 
   // 2. Pedido: "quiero 2 capuchinos y una empanada"
   if (productos.length && quierePedir) {
@@ -385,6 +398,8 @@ function responder(mensaje) {
       }
       if (confirmar) {
         const resumen = resumenPedido();
+        const total = estado.pedido.reduce((suma, { producto, cantidad }) => suma + producto.monto * cantidad, 0);
+        estado.confirmado = { detalle: resumen, total };
         estado.pedido = [];
         return {
           texto: `¡Perfecto! Este es tu pedido:\n${resumen}\n\nPara confirmarlo, cópialo y envíanoslo por mensaje directo en Instagram. Te avisamos cuando esté listo.`,
@@ -410,12 +425,14 @@ function responder(mensaje) {
 
   // 4. Si nombró productos sin pedirlos, da los precios.
   if (productos.length && (!mejor || ["precio", "menu", "saludo"].includes(mejor.id))) {
+    estado.intencion = "precio";
     estado.ultimos = productos;
     const lineas = productos.map(({ producto: p }) => `${p.nombre}: ${precio(p)}${p.nota ? ` (${p.nota})` : ""}`);
     return { texto: lineas.join("\n"), opciones: ["Agregar al pedido", "Recomiéndame algo"] };
   }
 
   if (mejor) {
+    estado.intencion = mejor.id;
     const r = mejor.responder(t);
     const respuesta = typeof r === "string" ? { texto: r } : r;
     if (!respuesta.opciones && mejor.opciones) respuesta.opciones = mejor.opciones;
@@ -423,6 +440,7 @@ function responder(mensaje) {
   }
 
   // 5. No entendió: lo admite y ofrece hablar con una persona.
+  estado.intencion = "no_entendido";
   return {
     texto: `Mmm, no estoy segura de haberte entendido. Todavía estoy aprendiendo.\n\n${TEXTO_AYUDA}\n\nPara otras consultas, escríbenos por mensaje directo en Instagram.`,
     opciones: ["Ver el menú", "¿Cuál es el horario?", "Recomiéndame algo"],
@@ -443,6 +461,19 @@ function responder(mensaje) {
 
   const SALUDO = "¡Hola! Soy Lía, la barista virtual de Café Cumbre. Puedo contarte del menú, recomendarte algo o tomar tu pedido. ¿En qué te ayudo?";
   let ocupado = false;
+
+  // Envía una fila a una tabla de InsForge. Si falla, el chat sigue funcionando.
+  function guardar(tabla, fila) {
+    if (!INSFORGE.url || !INSFORGE.anonKey) return;
+    fetch(`${INSFORGE.url.replace(/\/$/, "")}/api/database/records/${tabla}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${INSFORGE.anonKey}` },
+      body: JSON.stringify([fila]), // InsForge pide un arreglo, aunque sea una sola fila
+      keepalive: true,
+    })
+      .then((r) => { if (!r.ok) console.warn(`InsForge (${tabla}): respondió ${r.status}`); })
+      .catch(() => console.warn(`InsForge (${tabla}): no se pudo conectar`));
+  }
 
   function bajar() {
     mensajes.scrollTop = mensajes.scrollHeight;
@@ -547,6 +578,11 @@ function responder(mensaje) {
     agregarMensaje(texto, "yo");
 
     const respuesta = responder(texto);
+    guardar("mensajes", { mensaje: texto.slice(0, 500), intencion: estado.intencion });
+    if (estado.confirmado) {
+      guardar("pedidos", estado.confirmado);
+      estado.confirmado = null;
+    }
     const indicador = mostrarEscribiendo();
     // Pequeña pausa para que se sienta como una conversación real.
     const pausa = Math.min(1400, 500 + respuesta.texto.length * 6);

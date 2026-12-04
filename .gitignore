@@ -1,0 +1,4 @@
+# Configuración local de Claude Code e InsForge: contiene la clave de administrador (secreta)
+.mcp.json
+.claude/
+AGENTS.md
